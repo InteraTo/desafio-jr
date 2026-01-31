@@ -9,30 +9,29 @@ datasource db {
 
 model User {
   id        String   @id @default(uuid())
+  name      String
   email     String   @unique
   password  String
-  animals   Animal[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pets Pet[]
+}
+
+model Pet {
+  id        String   @id @default(uuid())
+  name      String
+  type      PetType
+  age       Int
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id])
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-model Animal {
-  id           String     @id @default(uuid())
-  name         String
-  age          Int
-  type         AnimalType
-  breed        String
-  ownerName    String
-  ownerContact String
-
-  userId String
-  user   User   @relation(fields: [userId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-enum AnimalType {
-  CAT
+enum PetType {
   DOG
+  CAT
 }
