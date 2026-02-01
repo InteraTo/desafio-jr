@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { verifyToken } from "@/lib/auth";
+import { verifyToken } from "@/src/lib/auth";
 
 const PUBLIC_ROUTES = ["/login", "/register", "/api/auth/login", "/api/auth/register"];
 

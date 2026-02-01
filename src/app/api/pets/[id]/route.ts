@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { getUser } from "@/lib/get-user";
+import { prisma } from "@/src/lib/prisma";
+import { getUser } from "@/src/lib/get-user";
 
 type Params = {
   params: {
