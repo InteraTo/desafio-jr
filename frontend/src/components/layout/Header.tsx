@@ -1,11 +1,12 @@
-'use client';
+'use client'
 
-import { motion } from 'framer-motion';
-import { LogOut, PawPrint } from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
+import { motion } from 'framer-motion'
+import Image from 'next/image'
+import { LogOut } from 'lucide-react'
+import { useAuth } from '@/hooks/useAuth'
 
 export const Header = () => {
-  const { user, logout } = useAuth();
+  const { user, logout } = useAuth()
 
   return (
     <motion.header
@@ -16,7 +17,13 @@ export const Header = () => {
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl">
-            <PawPrint className="text-white" size={28} />
+            <Image
+              src="/logo.png"
+              alt="SoftPet"
+              width={28}
+              height={28}
+              priority
+            />
           </div>
           <h1 className="text-2xl font-bold text-white">SoftPet</h1>
         </div>
@@ -26,7 +33,7 @@ export const Header = () => {
             <p className="text-sm text-slate-400">Olá,</p>
             <p className="font-semibold text-white">{user?.name}</p>
           </div>
-          
+
           <button
             onClick={logout}
             className="p-2 bg-slate-800 hover:bg-red-600 rounded-xl transition-colors"
@@ -37,5 +44,5 @@ export const Header = () => {
         </div>
       </div>
     </motion.header>
-  );
-};
+  )
+}
