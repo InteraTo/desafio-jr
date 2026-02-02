@@ -22,6 +22,17 @@ docker-compose exec backend npx prisma migrate dev --name init
 - Backend: http://localhost:3001
 - Prisma Studio: `docker-compose exec backend npx prisma studio`
 
+**Logs do Frontend (Next.js)**
+- docker-compose logs frontend
+- Mostra os logs do frontend, útil para:
+- Erros de build
+- Problemas de renderização
+- Falhas de variáveis de ambiente
+**Para acompanhar em tempo real:**
+```bash
+docker-compose logs -f frontend
+```
+
 ## Início Rápido sem Docker
 
 ### Backend
@@ -119,10 +130,6 @@ npm install
 
 ## Suporte
 
-- 📧 Email: support@softpet.com
+- 📧 Email: yuricorreia.oficial0507@gmail.com
 - 📚 Documentação: README.md
 - 📖 Guia Completo: GUIDE.md
-
----
-
-**Desenvolvido com ❤️ usando Next.js, React, Node.js e PostgreSQL**
