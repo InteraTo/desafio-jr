@@ -1,0 +1,26 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+model User {
+  id       String   @id @default(cuid())
+  name     String?
+  email    String   @unique
+  password String
+  telefone String? 
+  animals  Animal[]
+}
+
+model Animal {
+  id         String   @id @default(cuid())
+  nome       String
+  tipo       String  
+  raca       String
+  nascimento String
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  createdAt  DateTime @default(now())
+}

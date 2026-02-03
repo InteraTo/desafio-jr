@@ -1,86 +1,99 @@
-<p align="center">
-  <img src="https://sistemainterato.com.br/img/logo/logo-name-vertical.png" alt="logo" />
-  <h1 align="center">Desafio Desenvolvedor Fullstack Jr.</h1>
-</p>
+# 🐾 My Animals — Registro de Pets
 
-<p align="center">Seja bem-vindo! Este desafio foi projetado para avaliar parte da sua capacidade técnica.</p>
+> Um sistema Full Stack para gerenciar animais de estimação, projetado com foco em segurança robusta no lado do servidor, usabilidade mobile-first e organização eficiente de dados.
 
-## O que esperamos de você
+---
 
-- **Uso de IA** - Usar IA com consiência no desenvolvimento sem perder o senso crítico (Gostamos muito do Cursor e Claude Code)
-- **Comunicação clara** - Capacidade de expressar ideias e dúvidas de forma objetiva
-- **Proatividade** - Buscar soluções antes de perguntar, mas saber quando pedir ajuda
-- **Curiosidade e vontade de aprender** - Estar sempre aberto a novos conhecimentos e tecnologias
-- **Organização** - Saber gerenciar seu tempo e priorizar tarefas
-- **Trabalho em equipe** - Colaborar de forma respeitosa e construtiva com os colegas
-- **Resiliência** - Saber lidar com feedbacks e desafios de forma positiva
-- **Atenção aos detalhes** - Cuidado com a qualidade do código e da entrega
+## 🚀 Tecnologias Utilizadas
 
-**Comportamentos que valorizamos:**
+Este projeto utiliza o que há de mais moderno no ecossistema JavaScript:
 
-- Comprometimento com prazos e entregas
-- Responsabilidade sobre o próprio trabalho
-- Transparência sobre dificuldades e bloqueios
-- Iniciativa para propor melhorias
-- Respeito às boas práticas de desenvolvimento
-- Disposição para revisar e ser revisado (Code Review)
+* **Framework:** Next.js 14+ (App Router)
+* **Autenticação:** NextAuth.js (JWT Strategy)
+* **ORM:** Prisma (Tipagem forte para o banco de dados)
+* **Banco de Dados:** PostgreSQL
+* **Estilização:** Tailwind CSS & Radix UI
+* **Validação:** Zod & React Hook Form
 
-## Instruções
+---
 
-- Faça um fork deste repositório;
-- Crie um passo a passo de como rodar a sua aplicação;
-- Após finalizar, submeta um pull request com um comentário informando o seu e-mail e WhatsApp para contato e aguarde nosso retorno.
+## 🔒 Segurança e Regras de Negócio (Server-side)
 
-## Proposta
+A segurança é um pilar essencial, implementada diretamente no Backend:
 
-Seu desafio é desenvolver uma dashboard web (SPA) que permita listar, criar, editar e excluir animais de estimação (gatos ou cachorros) em um petshop (CRUD). A página principal com o CRUD deverá ser restrita a usuários autenticados, acessível somente após login. O cadastro do usuário deverá ser realizado em uma página separada, utilizando e-mail e senha. Além das funcionalidades descritas, implemente controle de acesso aos dados, garantindo que cada usuário autenticado possa visualizar todos os animais de todos os usuários, mas só possa editar e deletar apenas os animais que ele cadastrou.
+* **Autenticação Obrigatória:** Apenas usuários autenticados têm acesso ao dashboard.
+* **Isolamento de Dados:** Consultas ao banco são filtradas por ID, garantindo que um usuário não visualize informações de terceiros.
+* **Validação em Server Actions:** Antes de operações como `update` ou `delete`, o sistema verifica se o `userId` da sessão corresponde ao proprietário do pet. Caso contrário, a ação é bloqueada.
 
-- Utilize o Protótipo Figma fornecido como referência: [https://www.figma.com/design/GybRSY5qwzpBYko8Yc3PfR/InteraTo-Challenge--Dev-Jr.?m=auto&t=RAByiHv483jQlAAD-6](https://www.figma.com/design/lD4ZaMncVoWtHvKoOVN86K/InteraTo-Challenge--Dev-Jr.?m=auto&t=oA9vW3G3iowLyvUA-1)
-- Cada animal de estimação precisa ter um identificador único, nome, idade, tipo (gato ou cachorro) e raça;
-- Além dos dados do animal, é necessário também salvar o nome e o contato do seu respectivo dono.
-- Todas as validações e regras de negócio devem estar no repositório;
-- Um usuário não deve conseguir editar ou excluir animais cadastrados por outro usuário; A validação deve ocorrer no backend, não apenas no frontend;
-- Tentativas de acesso indevido devem retornar erro apropriado (ex: 403 ou 404).
-- O usuário logado poderá, em uma única pesquisa, buscar pelo nome animal ou pelo nome do dono
+---
 
-Páginas
+## 🛠️ Como Rodar o Projeto (Setup Local)
 
-- Cadastro (Pública)
-- Login (Pública)
-- Home: CRUD (Privada)
+### 1. Instalação
+```bash
+git clone https://github.com/zRafael012/desafio-jr.git
+cd my-animals
+npm install
+```
 
-## Requesítos
+### 2. Configuração do Ambiente (.env)
 
-- Versionamento com Git
-- NodeJS
-- TypeScript
-- API
-- NextJS ou NestJS + React
-- Prisma ou TypeORM
-- PostgreSQL
-- TailwindCSS
-- Zod & React Hook Form
-- Responsividade (Mobile First)
-- Clean Code
+Crie um arquivo `.env` na raiz do projeto e configure as variáveis:
 
-## Diferenciais
+```env
+DATABASE_URL="postgresql://USUARIO:SENHA@localhost:5432/NOME_DO_BANCO"
+NEXTAUTH_SECRET="sua_chave_secreta_aqui"
+NEXTAUTH_URL="http://localhost:3000"
+```
 
-- Docker Compose para rodar a aplicação e o banco de dados
-- Boas práticas de segurança
-- Testes de integração
-- Uso de bibliotecas de componentes (Shadcn UI)
+### 3. Banco de Dados e Inicialização
 
-## Entregas Parciais
+```bash
+npx prisma migrate dev
+npx prisma generate
+npm run dev
+```
 
-Entendemos que o desafio possui diferentes níveis.
+---
 
-👉 Desafios entregues de forma parcial também serão avaliados e podem seguir no processo seletivo, desde que apresentem:
+## 🐳 Docker (Opcional)
 
-- CRUD (Home) funcional
-- Organização mínima do projeto;
-- Clareza na comunicação sobre:
-  - O que foi implementado
-  - O que não foi possível concluir
-  - Quais seriam os próximos passos
+O projeto inclui suporte à containerização para padronizar o ambiente:
 
-Valorizamos a transparência, a capacidade de priorização e o raciocínio técnico
+* **Subir o ambiente:** `docker-compose up -d`
+* **Dica para Windows:** Caso o Docker solicite atualização do kernel, utilize `wsl --update` ou instale o pacote manualmente pela Microsoft.
+
+---
+
+## 📱 Diferenciais de Interface
+
+* **DatePicker Inteligente:** Adapta-se ao dispositivo do usuário. No desktop, utiliza um calendário estilizado; no mobile, o seletor nativo é usado para evitar problemas de layout.
+* **Responsividade Completa:** Interface projetada para oferecer uma experiência fluida em qualquer tamanho de tela.
+
+---
+
+## 💡 Ideias para Melhorias Futuras
+
+Para aprimorar ainda mais o projeto, estas são algumas ideias em planejamento:
+
+1. **📸 Galeria de Fotos:** Upload de imagens dos pets com integração ao Cloudinary ou AWS S3.
+2. **💉 Carteira de Vacinação:** Histórico de vacinas com lembretes automáticos via e-mail.
+3. **📊 Dashboard Estatístico:** Visualização de dados como média de idade dos pets ou gastos mensais.
+4. **🐕 Integração com Mapas:** Localização de clínicas veterinárias próximas usando a API do Google Maps.
+5. **🌙 Dark Mode:** Suporte a tema escuro nativo com Tailwind CSS.
+
+---
+
+## ✅ Checklist de Funcionalidades
+
+* [x] Login e Cadastro de Usuários.
+* [x] Proteção de rotas e dados sensíveis.
+* [x] CRUD completo de Pets.
+* [x] Validações de segurança em Server Actions.
+* [x] Interface Mobile First.
+
+---
+
+## Nota Adicional
+
+Embora o projeto tenha sido desenvolvido rapidamente, reconheço a importância do versionamento de código. Apesar de não ter aplicado neste caso, possuo experiência com versionamento em outros projetos e estou apto a utilizá-lo sempre que necessário.

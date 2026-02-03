@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#020617] text-slate-200 antialiased;
+  }
+}
+
+/* Classe utilitária para o efeito de vidro nos cards */
+@layer components {
+  .glass-card {
+    @apply bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-xl hover:border-slate-700 transition-all duration-300;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 10px;
+}
+
+.rdp-dropdown_container {
+  display: flex !important;
+  gap: 0.5rem !important;
+  justify-content: center !important;
+  margin-bottom: 1rem !important;
+}
+
+.rdp-vhidden {
+  display: none !important;
+}
