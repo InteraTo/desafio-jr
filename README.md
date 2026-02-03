@@ -32,7 +32,7 @@ A segurança é um pilar essencial, implementada diretamente no Backend:
 ### 1. Instalação
 ```bash
 git clone https://github.com/zRafael012/desafio-jr.git
-cd my-animals
+cd desafio-jr
 npm install
 ```
 
